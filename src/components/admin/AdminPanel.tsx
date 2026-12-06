@@ -249,7 +249,7 @@ export default function AdminPanel({ notices, enquiries, photos }: { notices: No
                       <td>{e.classApplying}</td>
                       <td>{e.parentName}{e.email && <div style={{ color: "var(--muted)" }}>{e.email}</div>}</td>
                       <td style={{ whiteSpace: "nowrap" }}>
-                        <a href={`tel:+91${e.phone}`}>{e.phone}</a>
+                        <a href={`tel:+91${e.phone}`}>+91 {e.phone}</a>
                         <div><a href={`https://wa.me/91${e.phone}`} target="_blank" rel="noopener">WhatsApp</a></div>
                       </td>
                       <td style={{ maxWidth: 260 }}>

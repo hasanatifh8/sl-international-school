@@ -26,6 +26,12 @@ export default function Contact() {
                 </div>
               </div>
             )}
+            {school.whatsapp && (
+              <div className="contact-item">
+                <div className="ic">💬</div>
+                <div><h4>WhatsApp</h4><p><a href={`https://wa.me/${school.whatsapp}`} target="_blank" rel="noopener">+{school.whatsapp.slice(0, 2)} {school.whatsapp.slice(2, 7)} {school.whatsapp.slice(7)}</a></p></div>
+              </div>
+            )}
             {school.email && (
               <div className="contact-item">
                 <div className="ic">✉️</div>

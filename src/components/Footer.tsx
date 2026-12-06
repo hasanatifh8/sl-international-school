@@ -56,7 +56,7 @@ export default function Footer() {
       <div className="footer-bottom">
         <div className="wrap">
           <span>© <Year /> {school.name}. All rights reserved.</span>
-          <span>{school.motto.join(" • ")}</span>
+          <span>Developed by <a href={school.developer.url} target="_blank" rel="noopener">{school.developer.name}</a></span>
         </div>
       </div>
     </footer>

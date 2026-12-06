@@ -9,22 +9,22 @@ export const school = {
   shortName: "SL International",
   place: "Gulamipur Ganpa, Kaushambi",
   motto: ["Knowledge", "Discipline", "Success"],
-  // TODO: confirm full postal address and WhatsApp number.
-  address: "Gulamipur Ganpa, District Kaushambi, Uttar Pradesh",
+  address: "Gulamipur Ganpa, Sirathu, Kaushambi, Uttar Pradesh – 212217",
   // Empty values are hidden on the site.
-  phones: ["88875 99855", "96212 06166"], // 10-digit mobile numbers; spaces are only for display
+  phones: ["+91 88875 99855", "+91 96212 06166"], // spaces are only for display
   udise: ["09444109475", "09440801712"],
   schoolCode: "571405",
-  whatsapp: "", // digits only with country code, e.g. "919876543210" — empty hides the WhatsApp button
+  whatsapp: "919621206166", // digits only with country code, e.g. "919876543210" — empty hides the WhatsApp button
   email: "slschool.support@gmail.com",
   timings: "Mon – Sat, 8:00 AM – 2:00 PM",
-  mapQuery: "Gulamipur Ganpa, Kaushambi, Uttar Pradesh",
+  mapQuery: "Gulamipur Ganpa, Sirathu, Kaushambi, Uttar Pradesh 212217",
   admissionSession: "2027–28", // TODO: confirm
+  developer: { name: "Cliccx Technology", url: "https://cliccx.com/" },
   social: { facebook: "", instagram: "", youtube: "" },
 };
 
-/** tel: link for a 10-digit Indian mobile number written with spaces. */
-export const telHref = (phone: string) => `tel:+91${phone.replace(/\D/g, "")}`;
+/** tel: link for a phone number written like "+91 88875 99855". */
+export const telHref = (phone: string) => `tel:${phone.replace(/[^\d+]/g, "")}`;
 
 export const classes = [
   "Nursery", "LKG", "UKG",
