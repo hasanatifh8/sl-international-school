@@ -6,7 +6,7 @@ import HeroSlider from "@/components/HeroSlider";
 import Gallery from "@/components/Gallery";
 import { Avatar, DateChip, NoticeTags } from "@/components/Bits";
 import { listNotices, listUploadedPhotos } from "@/lib/data";
-import { director, facilities, galleryPhotos, principal, school } from "@/lib/site";
+import { director, facilities, galleryPhotos, principal, school, vicePrincipal } from "@/lib/site";
 
 const builtInPreview = [
   "/images/campus-panorama.jpg", "/images/teachers-day-3.jpg", "/images/swimming-pool.jpg", "/images/award-ceremony.jpg",
@@ -113,10 +113,11 @@ export default function Home() {
             <h2>Messages</h2>
             <div className="rule" />
           </div>
-          <div className="msg-grid">
+          <div className="msg-grid three">
             {[
-              { p: principal, href: "/principal-message", label: "Principal's Message" },
               { p: director, href: "/director-message", label: "Director's Message" },
+              { p: principal, href: "/principal-message", label: "Principal's Message" },
+              { p: vicePrincipal, href: "/vice-principal-message", label: "Vice Principal's Message" },
             ].map(({ p, href, label }) => (
               <article className="msg-card" key={href}>
                 <div className="msg-head">

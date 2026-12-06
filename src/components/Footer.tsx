@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { school } from "@/lib/site";
+import { school, telHref } from "@/lib/site";
 import Year from "./Year";
 
 export default function Footer() {
@@ -19,13 +19,18 @@ export default function Footer() {
             A school committed to {school.motto.map((m) => m.toLowerCase()).join(", ").replace(/, ([^,]*)$/, " and $1")} — nurturing every
             child with care, values and quality education.
           </p>
+          <ul className="footer-codes">
+            <li><span>School Code</span> {school.schoolCode}</li>
+            <li><span>UDISE No.</span> {school.udise.join(", ")}</li>
+          </ul>
         </div>
         <div>
           <h4>Quick Links</h4>
           <ul>
             <li><Link href="/about">About Us</Link></li>
-            <li><Link href="/principal-message">Principal&apos;s Message</Link></li>
             <li><Link href="/director-message">Director&apos;s Message</Link></li>
+            <li><Link href="/principal-message">Principal&apos;s Message</Link></li>
+            <li><Link href="/vice-principal-message">Vice Principal&apos;s Message</Link></li>
             <li><Link href="/facilities">Facilities</Link></li>
           </ul>
         </div>
@@ -42,7 +47,7 @@ export default function Footer() {
           <h4>Get in Touch</h4>
           <ul>
             <li>📍 {school.address}</li>
-            {school.phone && <li>📞 <a href={`tel:${school.phone.replace(/\s/g, "")}`}>{school.phone}</a></li>}
+            {school.phones.map((p) => <li key={p}>📞 <a href={telHref(p)}>{p}</a></li>)}
             {school.email && <li>✉️ <a href={`mailto:${school.email}`}>{school.email}</a></li>}
             <li>🕗 {school.timings}</li>
           </ul>

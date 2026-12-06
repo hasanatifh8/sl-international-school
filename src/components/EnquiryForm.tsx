@@ -32,7 +32,7 @@ export default function EnquiryForm() {
       <div className="form-card success-box">
         <div className="big">🎉</div>
         <h3>Thank you! Your enquiry has been received.</h3>
-        <p>Our admission team will contact you shortly{school.phone ? ` from ${school.phone}` : ""}. You are also welcome to visit the school office during working hours ({school.timings}).</p>
+        <p>Our admission team will contact you shortly{school.phones.length ? ` from ${school.phones.join(" / ")}` : ""}. You are also welcome to visit the school office during working hours ({school.timings}).</p>
         <button className="btn btn-navy" onClick={() => setStatus("idle")}>Submit another enquiry</button>
       </div>
     );

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Banner } from "@/components/Bits";
-import { school } from "@/lib/site";
+import { school, telHref } from "@/lib/site";
 
 export const metadata = { title: "Contact Us" };
 
@@ -17,10 +17,13 @@ export default function Contact() {
               <div className="ic">📍</div>
               <div><h4>Address</h4><p>{school.address}</p></div>
             </div>
-            {school.phone && (
+            {school.phones.length > 0 && (
               <div className="contact-item">
                 <div className="ic">📞</div>
-                <div><h4>Phone</h4><p><a href={`tel:${school.phone.replace(/\s/g, "")}`}>{school.phone}</a></p></div>
+                <div>
+                  <h4>Phone</h4>
+                  {school.phones.map((p) => <p key={p}><a href={telHref(p)}>{p}</a></p>)}
+                </div>
               </div>
             )}
             {school.email && (
@@ -29,6 +32,14 @@ export default function Contact() {
                 <div><h4>Email</h4><p><a href={`mailto:${school.email}`}>{school.email}</a></p></div>
               </div>
             )}
+            <div className="contact-item">
+              <div className="ic">🏫</div>
+              <div>
+                <h4>School Code &amp; UDISE</h4>
+                <p>School Code: {school.schoolCode}</p>
+                <p>UDISE No.: {school.udise.join(", ")}</p>
+              </div>
+            </div>
             <div className="contact-item">
               <div className="ic">🕗</div>
               <div><h4>Office Hours</h4><p>{school.timings}</p></div>

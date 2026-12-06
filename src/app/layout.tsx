@@ -6,7 +6,7 @@ import { Suspense } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { listNotices } from "@/lib/data";
-import { school } from "@/lib/site";
+import { school, telHref } from "@/lib/site";
 import "./globals.css";
 
 const montserrat = Montserrat({ subsets: ["latin"], weight: ["600", "700", "800"], variable: "--font-montserrat" });
@@ -52,7 +52,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <div className="wrap">
             <div className="topbar-info">
               <span>📍 {school.place}</span>
-              {school.phone && <span>📞 <a href={`tel:${school.phone.replace(/\s/g, "")}`}>{school.phone}</a></span>}
+              {school.phones.length > 0 && (
+                <span>📞 {school.phones.map((p, i) => <span key={p}>{i > 0 && " / "}<a href={telHref(p)}>{p}</a></span>)}</span>
+              )}
               {school.email && <span className="hide-sm">✉️ <a href={`mailto:${school.email}`}>{school.email}</a></span>}
               <span className="hide-sm">🕗 {school.timings}</span>
             </div>

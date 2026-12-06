@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Banner } from "@/components/Bits";
-import { school } from "@/lib/site";
+import { school, telHref } from "@/lib/site";
 
 export const metadata = { title: "About Us" };
 
@@ -26,6 +26,11 @@ export default function About() {
               become confident, responsible citizens.
             </p>
             <div className="motto">{school.motto.map((m) => <span key={m}>{m}</span>)}</div>
+            <dl className="school-info">
+              <div><dt>School Code</dt><dd>{school.schoolCode}</dd></div>
+              <div><dt>UDISE No.</dt><dd>{school.udise.map((u) => <span key={u}>{u}</span>)}</dd></div>
+              <div><dt>Contact</dt><dd>{school.phones.map((p) => <a key={p} href={telHref(p)}>{p}</a>)}</dd></div>
+            </dl>
           </div>
           <div className="split-media">
             <Image className="main" src="/images/campus-panorama.jpg" alt="School campus" width={1600} height={1200} sizes="(max-width: 860px) 100vw, 50vw" />
@@ -75,8 +80,9 @@ export default function About() {
         <div className="wrap">
           <h2>Hear From Our Leadership</h2>
           <div className="actions">
-            <Link href="/principal-message" className="btn btn-gold">Principal&apos;s Message</Link>
-            <Link href="/director-message" className="btn btn-outline">Director&apos;s Message</Link>
+            <Link href="/director-message" className="btn btn-gold">Director&apos;s Message</Link>
+            <Link href="/principal-message" className="btn btn-outline">Principal&apos;s Message</Link>
+            <Link href="/vice-principal-message" className="btn btn-outline">Vice Principal&apos;s Message</Link>
           </div>
         </div>
       </section>
