@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { formatDate, isNew, type Notice } from "@/lib/data";
+import { fileUrl, formatDate, isNew, type Notice } from "@/lib/shared";
 
 export function Banner({ title, image = "/images/campus-panorama.jpg", crumb }: { title: string; image?: string; crumb?: string }) {
   return (
@@ -36,7 +36,7 @@ export function NoticeTags({ n }: { n: Notice }) {
   );
 }
 
-export const pdfUrl = (n: Notice) => (n.pdf ? `/api/files/${n.pdf.key}?name=${encodeURIComponent(n.pdf.name)}` : "");
+export const pdfUrl = (n: Notice) => (n.pdf ? `${fileUrl(n.pdf.key)}?name=${encodeURIComponent(n.pdf.name)}` : "");
 
 export const initials = (name: string) =>
   name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]!.toUpperCase()).join("");

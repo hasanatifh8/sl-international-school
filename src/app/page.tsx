@@ -5,7 +5,7 @@ import { Suspense } from "react";
 import HeroSlider from "@/components/HeroSlider";
 import Gallery from "@/components/Gallery";
 import { Avatar, DateChip, NoticeTags } from "@/components/Bits";
-import { listNotices, listUploadedPhotos } from "@/lib/data";
+import { fileUrl, listNotices, listUploadedPhotos, tryLoad } from "@/lib/data";
 import { director, facilities, galleryPhotos, principal, school, vicePrincipal } from "@/lib/site";
 
 const builtInPreview = [
@@ -15,7 +15,8 @@ const builtInPreview = [
 
 async function LatestNotices() {
   await connection();
-  const latest = (await listNotices()).slice(0, 8);
+  const latest = await tryLoad("latest notices", () => listNotices({ limit: 8 }));
+  if (!latest) return <div className="empty">Notices could not be loaded right now. Please refresh the page in a moment.</div>;
   // Scroll the notice box only when there are enough notices to overflow it.
   const scroll = latest.length >= 5;
   if (latest.length === 0) return <div className="empty">No notices at the moment. Please check back soon.</div>;
@@ -38,9 +39,9 @@ async function LatestNotices() {
 
 async function GalleryPreview() {
   await connection();
-  const uploaded = await listUploadedPhotos();
+  const uploaded = (await tryLoad("gallery preview", () => listUploadedPhotos({ limit: 2 }))) ?? [];
   const photos = [
-    ...uploaded.slice(0, 2).map((p) => ({ src: `/api/files/${p.key}`, caption: p.caption || "School moment", category: p.category })),
+    ...uploaded.map((p) => ({ src: fileUrl(p.key), caption: p.caption || "School moment", category: p.category })),
     ...builtInPreview,
   ].slice(0, 7);
   return <Gallery photos={photos} preview />;

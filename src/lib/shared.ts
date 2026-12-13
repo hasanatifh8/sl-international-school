@@ -12,6 +12,7 @@ export type Notice = {
   pinned: boolean;
   pdf?: { key: string; name: string; size: number };
   createdAt: string;
+  updatedAt: string;
 };
 
 export const ENQUIRY_STATUSES = ["New", "Contacted", "Visited", "Admitted", "Closed"] as const;
@@ -29,8 +30,12 @@ export type Enquiry = {
   previousSchool?: string;
   message?: string;
   status: EnquiryStatus;
+  adminNotes: string;
   createdAt: string;
+  updatedAt: string;
 };
+
+export type EnquiryFilter = { status?: EnquiryStatus; q?: string; page?: number };
 
 export type UploadedPhoto = {
   id: string;
@@ -38,7 +43,10 @@ export type UploadedPhoto = {
   caption: string;
   category: string;
   createdAt: string;
+  updatedAt: string;
 };
+
+export const fileUrl = (key: string) => `/api/files/${key}`;
 
 /** Notices dated within the last 10 days get a "New" badge. */
 export function isNew(n: Notice) {

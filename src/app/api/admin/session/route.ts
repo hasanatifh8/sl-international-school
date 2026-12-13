@@ -1,30 +1,31 @@
+import { clientIp, HttpError, readJson, route } from "@/lib/api";
 import { adminConfigured, checkPassword, endSession, startSession } from "@/lib/auth";
 
 const attempts = new Map<string, number[]>();
 
-/** Log in */
-export async function POST(request: Request) {
+/** Log in: JSON { password } */
+export const POST = route(async (request) => {
   if (!adminConfigured()) {
-    return Response.json({ error: "Admin password is not set up. Add ADMIN_PASSWORD (8+ characters) to the environment." }, { status: 503 });
+    throw new HttpError(503, "Admin password is not set up. Add ADMIN_PASSWORD (8+ characters) to the environment.");
   }
-  const ip = (request.headers.get("x-forwarded-for") || "local").split(",")[0].trim();
+  const ip = clientIp(request);
   const now = Date.now();
   const recent = (attempts.get(ip) || []).filter((t) => now - t < 15 * 60_000);
-  if (recent.length >= 10) return Response.json({ error: "Too many attempts. Try again in 15 minutes." }, { status: 429 });
+  if (recent.length >= 10) throw new HttpError(429, "Too many attempts. Try again in 15 minutes.");
 
-  const { password } = await request.json().catch(() => ({}));
+  const { password } = ((await readJson(request)) ?? {}) as { password?: unknown };
   if (typeof password !== "string" || !checkPassword(password)) {
     recent.push(now);
     attempts.set(ip, recent);
-    return Response.json({ error: "Wrong password." }, { status: 401 });
+    throw new HttpError(401, "Wrong password.");
   }
   attempts.delete(ip);
   await startSession();
   return Response.json({ ok: true });
-}
+});
 
 /** Log out */
-export async function DELETE() {
+export const DELETE = route(async () => {
   await endSession();
   return Response.json({ ok: true });
-}
+});

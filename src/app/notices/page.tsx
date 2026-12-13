@@ -2,7 +2,7 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { Banner, DateChip, NoticeTags, pdfUrl } from "@/components/Bits";
-import { formatDate, listNotices, NOTICE_CATEGORIES } from "@/lib/data";
+import { formatDate, listNotices, NOTICE_CATEGORIES, tryLoad } from "@/lib/data";
 
 export const metadata = { title: "Notice Board" };
 
@@ -24,7 +24,16 @@ export default function Notices({ searchParams }: { searchParams: Params }) {
 async function NoticeList({ searchParams }: { searchParams: Params }) {
   await connection();
   const { category } = await searchParams;
-  const all = await listNotices();
+  const all = await tryLoad("notice board", () => listNotices());
+  if (!all) {
+    return (
+      <div className="wrap">
+        <div className="side-box empty" role="alert">
+          The notice board could not be loaded right now. Please <Link href="/notices">refresh the page</Link> in a moment.
+        </div>
+      </div>
+    );
+  }
   const shown = category ? all.filter((n) => n.category === category) : all;
 
   return (

@@ -5,7 +5,7 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { listNotices } from "@/lib/data";
+import { listNotices, tryLoad } from "@/lib/data";
 import { school, telHref } from "@/lib/site";
 import "./globals.css";
 
@@ -23,7 +23,7 @@ const defaultTickerItem = { href: "/admission", text: `Admissions open for sessi
 
 async function LiveTicker() {
   await connection();
-  const notices = (await listNotices()).slice(0, 8);
+  const notices = (await tryLoad("ticker notices", () => listNotices({ limit: 8 }))) ?? [];
   return <Ticker items={notices.length ? notices.map((n) => ({ href: `/notices#${n.id}`, text: n.title })) : [defaultTickerItem]} />;
 }
 

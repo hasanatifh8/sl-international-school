@@ -1,19 +1,21 @@
-import { getFile } from "@/lib/store";
+import { route } from "@/lib/api";
+import { getFile } from "@/lib/data";
+import { isId } from "@/lib/validation";
 
-/** Serves uploaded notice PDFs and gallery photos. These are public by design. */
-export async function GET(request: Request, { params }: { params: Promise<{ key: string }> }) {
-  const { key } = await params;
-  const file = await getFile(key);
+/** Serves uploaded notice PDFs and gallery photos. These are public by design; enquiry data is never served here. */
+export const GET = route(async (request, ctx) => {
+  const { key } = await ctx.params;
+  const file = isId(key) ? await getFile(key) : undefined;
   if (!file) return new Response("Not found", { status: 404 });
-  const name = new URL(request.url).searchParams.get("name");
   const headers: Record<string, string> = {
     "Content-Type": file.mime,
+    // Keys are random and a replaced file always gets a new key, so files can be cached for good.
     "Cache-Control": "public, max-age=31536000, immutable",
     "X-Content-Type-Options": "nosniff",
   };
   if (file.mime === "application/pdf") {
-    const safe = (name || "notice.pdf").replace(/[^\w.\- ]+/g, "_");
-    headers["Content-Disposition"] = `inline; filename="${safe}"`;
+    const name = (new URL(request.url).searchParams.get("name") || "notice.pdf").replace(/[^\w.\- ]+/g, "_");
+    headers["Content-Disposition"] = `inline; filename="${name}"`;
   }
-  return new Response(new Uint8Array(file.data), { headers });
-}
+  return new Response(file.data as BodyInit, { headers });
+});
