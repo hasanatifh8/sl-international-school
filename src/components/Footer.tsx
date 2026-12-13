@@ -55,7 +55,11 @@ export default function Footer() {
       </div>
       <div className="footer-bottom">
         <div className="wrap">
-          <span>© <Year /> {school.name}. All rights reserved.</span>
+          <span>
+            © <Year /> {school.name}. All rights reserved.
+            <span className="footer-sep">·</span>
+            <Link href="/admin" prefetch={false}>🔒 Staff Login</Link>
+          </span>
           <span>Developed by <a href={school.developer.url} target="_blank" rel="noopener">{school.developer.name}</a></span>
         </div>
       </div>

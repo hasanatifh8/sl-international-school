@@ -12,8 +12,19 @@ import "./globals.css";
 const montserrat = Montserrat({ subsets: ["latin"], weight: ["600", "700", "800"], variable: "--font-montserrat" });
 const noto = Noto_Sans({ subsets: ["latin", "devanagari"], weight: ["400", "500", "600", "700"], variable: "--font-noto" });
 
+/**
+ * The site's public address, used for share previews. SITE_URL if set (e.g. your own domain);
+ * otherwise the production address Vercel provides automatically.
+ */
+function siteUrl() {
+  const url = process.env.SITE_URL || process.env.NEXT_PUBLIC_SITE_URL;
+  if (url) return url;
+  const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+  return vercel ? `https://${vercel}` : "http://localhost:3000";
+}
+
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
+  metadataBase: new URL(siteUrl()),
   title: { default: `${school.name} — ${school.place}`, template: `%s | ${school.name}` },
   description: `${school.name}, ${school.place}. ${school.motto.join(" • ")}. Admissions, notices, gallery and contact details.`,
   openGraph: { images: ["/images/campus-front.jpg"] },

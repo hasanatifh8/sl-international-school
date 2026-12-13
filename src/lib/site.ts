@@ -72,7 +72,7 @@ export const principal = {
 export const vicePrincipal = {
   name: "Mr. Ajay Maurya",
   title: "Vice Principal",
-  photo: "/images/vice-principal.jpg",
+  photo: "/images/vice-principal-ajay-maurya.jpg",
   short:
     "Discipline and good habits are the backbone of success. We make sure every day at school is well organised, safe and focused on learning, so that every child can give their best.",
   message: [

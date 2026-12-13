@@ -48,7 +48,7 @@ Notices, gallery photos, enquiries and uploaded files are stored in Postgres tab
 
 1. Push the repo to GitHub and import it in Vercel.
 2. Add a Postgres database (Neon) — Vercel sets `DATABASE_URL` / `POSTGRES_URL`.
-3. Add environment variables: `ADMIN_PASSWORD`, `SESSION_SECRET`, and `NEXT_PUBLIC_SITE_URL` (e.g. `https://www.yourschool.in`).
+3. Add environment variables: `ADMIN_PASSWORD` and `SESSION_SECRET` (both Sensitive). Optional: `SITE_URL` once you have your own domain (e.g. `https://www.yourschool.in`); without it the Vercel address is used.
 4. Deploy. Tables are created automatically on first use. Data from an earlier version of the site is imported automatically.
 
 Limits: PDFs up to 4 MB (Vercel's request limit is 4.5 MB). Gallery photos are shrunk in the browser before upload.
